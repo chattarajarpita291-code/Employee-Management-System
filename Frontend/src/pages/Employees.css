@@ -1,0 +1,60 @@
+.employee-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  background: blue;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.employee-form {
+  width: 350px;
+  padding: 20px;
+  background: #f2f2f2;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.employee-form input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.employee-form button {
+  width: 100%;
+  padding: 10px;
+  background: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  background: #222;
+  color: white;
+}
+
+td,
+th {
+  padding: 10px;
+}
+
+td button {
+  background: red;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+}

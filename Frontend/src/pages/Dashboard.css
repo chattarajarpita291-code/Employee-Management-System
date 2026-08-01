@@ -1,0 +1,60 @@
+.dashboard h1{
+    color:#1e293b;
+    margin-bottom:10px;
+}
+
+.dashboard p{
+    color:gray;
+    margin-bottom:30px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card h2{
+    font-size:45px;
+}
+
+.card h3{
+    margin:15px 0;
+    color:#1e293b;
+}
+
+.card p{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+@media(max-width:900px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+}
