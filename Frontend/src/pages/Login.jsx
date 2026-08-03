@@ -1,54 +1,104 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './Login.css';
+
 function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
-  function handleLogin() {
-    if (
-    email === "admin@gmail.com" &&
-    password === "123456"
-  ) {
-    navigate("/dashboard");
-  } else {
-    alert("Invalid Email or Password");
-  }
-  }
 
+  const handleLogin = (e) => {
+  e.preventDefault();
+  setIsLoading(true);
+
+  setTimeout(() => {
+    setIsLoading(false);
+    
+    // 🔑 1. Save Login Session in LocalStorage
+    localStorage.setItem('isAuth', 'true');
+    
+    alert('Login Successful! Welcome Back 🎉');
+    
+    // 🚀 2. Redirect to Dashboard
+    navigate('/dashboard'); 
+  }, 1000);
+};
   return (
-    <div>
-      <h1>Employee Management System</h1>
+    <div className="login-container">
+      <div className="login-card">
+        
+        {/* Brand & Header */}
+        <div className="login-header">
+          <div className="login-brand">🏢</div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to access your Admin Dashboard</p>
+        </div>
 
-      <h2>Welcome Back 👋</h2>
+        {/* Form */}
+        <form className="login-form" onSubmit={handleLogin}>
+          
+          {/* Email Input */}
+          <div className="input-group">
+            <label htmlFor="email">Email Address</label>
+            <input
+              id="email"
+              type="email"
+              className="login-input"
+              placeholder="admin@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
 
-      <label>Email</label>
-      <br />
+          {/* Password Input */}
+          <div className="input-group">
+            <label htmlFor="password">Password</label>
+            <div className="input-wrapper">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                className="login-input"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                className="password-toggle"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? '👁️' : '🙈'}
+              </button>
+            </div>
+          </div>
 
-      <input
-        type="email"
-        placeholder="Enter your email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+          {/* Remember & Forgot */}
+          <div className="form-actions">
+            <label className="remember-me">
+              <input type="checkbox" defaultChecked />
+              Remember me
+            </label>
+            <a href="#forgot" onClick={(e) => e.preventDefault()} className="forgot-link">
+              Forgot password?
+            </a>
+          </div>
 
-      <br />
-      <br />
+          {/* Submit Button */}
+          <button type="submit" className="btn-login" disabled={isLoading}>
+            {isLoading ? 'Signing in...' : 'Sign In'}
+          </button>
+        </form>
 
-      <label>Password</label>
-      <br />
+        <div className="login-footer">
+          Employee Management System &copy; {new Date().getFullYear()}
+        </div>
 
-      <input
-        type="password"
-        placeholder="Enter your password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-
-      <br />
-      <br />
-
-      <button onClick={handleLogin}>Login</button>
+      </div>
     </div>
   );
 }
